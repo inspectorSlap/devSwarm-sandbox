@@ -1,0 +1,10 @@
+{
+  "install": [
+    { "name": "dependencies", "workdir": ".", "run": "npm ci --no-audit --no-fund" }
+  ],
+  "checks": [
+    { "name": "typecheck", "workdir": ".", "run": "npx tsc --noEmit" },
+    { "name": "lint", "workdir": ".", "run": "npx eslint . --max-warnings 0" },
+    { "name": "tests", "workdir": ".", "run": "npx vitest run" }
+  ]
+}
