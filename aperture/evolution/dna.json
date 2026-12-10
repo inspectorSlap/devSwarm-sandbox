@@ -1,0 +1,23 @@
+{
+  "note": "The sandbox's DNA: the smallest a repo in devSwarm's reach carries, so the plan script can read its rules as it reads Life's (scripts/lib/evolution-*.cjs are Life's, byte for byte). The sandbox makes no model calls, so a change reaches no surface and has nothing to soak.",
+  "operators": ["inspectorSlap"],
+  "reach": { "note": "Not read for the sandbox: it is an eval target, not one of Rupert's agents.", "agents": [] },
+  "dna": {
+    "note": "What a drive never changes here: the rules that judge it, and the swarm's checks.",
+    "areas": [
+      { "id": "evolution", "unlock": "never", "note": "The rules that judge a change: this file, the ledger, the gate.", "paths": ["aperture/evolution/**", "scripts/lib/evolution-*.cjs"] },
+      { "id": "checks", "unlock": "never", "note": "The swarm's checks file and runner, and CI.", "paths": [".swarm/**", ".github/**"] }
+    ]
+  },
+  "sensitive": { "note": "Nothing here raises the tier.", "paths": [] },
+  "free": { "note": "Docs: no surface, no blast.", "paths": ["**/*.md"] },
+  "blast": { "shallow": { "note": "No registry modules here.", "paths": [] } },
+  "contract": { "file": "aperture/contract.template.json" },
+  "ledger": { "file": "aperture/evolution/ledger.json" },
+  "tiers": {
+    "note": "Life's limits, as they are.",
+    "1": { "maxSurfaces": 2, "maxHighSurfaces": 2, "maxSourceFiles": 6, "newSourceFiles": false },
+    "2": { "maxSurfaces": 5, "maxHighSurfaces": 4, "maxSourceFiles": 20 }
+  },
+  "soak": { "note": "No surfaces, so nothing soaks.", "surfaces": [] }
+}
