@@ -1,0 +1,4 @@
+{
+  "note": "The sandbox's records. Empty: a request's record is judged as its approval would write it (devSwarm director/src/flow/planScript.ts), and no record PR lands here.",
+  "changes": []
+}
