@@ -1,0 +1,28 @@
+# The sandbox's CI: its install and checks, through the swarm's runner (.swarm/run-checks.mjs), exactly as a devSwarm
+# worker's sandbox runs them (devSwarm WORK-ONE-CHECKS-FILE). The list is .swarm/checks.json; nothing here repeats it.
+name: verify
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install
+        run: node .swarm/run-checks.mjs install
+      - name: Checks
+        env:
+          SWARM_BASE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: node .swarm/run-checks.mjs checks
